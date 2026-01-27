@@ -54,7 +54,7 @@ def evaluate_model(model, X_test, y_test):
     y_pred = model.predict(X_test)
     y_pred_proba = model.predict_proba(X_test)[:, 1]
     
-    print("РЕЗУЛЬТАТЫ:")
+    print("Результаты:")
     
     accuracy = accuracy_score(y_test, y_pred)
     print(f"Точность (Accuracy): {accuracy:.2%}")
@@ -67,11 +67,7 @@ def evaluate_model(model, X_test, y_test):
     roc_auc = roc_auc_score(y_test, y_pred_proba)
     
     print(f"ROC-AUC: {roc_auc:.3f}")
-    print(f"\nМатрица ошибок:")
-    print(f"               Предсказано:")
-    print(f"               Не уйдёт | Уйдёт")
-    print(f"Факт: Не уйдёт    {cm[0,0]:4d}    |   {cm[0,1]:4d}")
-    print(f"      Уйдёт       {cm[1,0]:4d}    |   {cm[1,1]:4d}")
+
     
     return accuracy, roc_auc
 
@@ -121,7 +117,7 @@ def plot_target_distribution(y):
     plt.show()
 
 def main():
-    print("ПРОЕКТ: ПРЕДСКАЗАНИЕ ОТТОКА КЛИЕНТОВ")
+    print("Предсказание оттока клиентов.")
 
     print("\n[1/4] Загрузка и подготовка данных")
     df = load_and_prepare_data('data/WA_Fn-UseC_-Telco-Customer-Churn.csv')
@@ -142,7 +138,7 @@ def main():
     print("\n[4/4] Оценка модели...")
     accuracy, roc_auc = evaluate_model(model, X_test, y_test)
 
-    print("ВИЗУАЛИЗАЦИЯ РЕЗУЛЬТАТОВ")
+    print("Визуализация")
     
     print("\n1. Распределение оттока")
     plot_target_distribution(y)
@@ -150,10 +146,10 @@ def main():
     print("\n2. Важность признаков")
     plot_feature_importance(model, X.columns.tolist())
 
-    print("СОХРАНЕНИЕ РЕЗУЛЬТАТОВ")
+    print("Сохранение")
     
     joblib.dump(model, 'models/churn_model.pkl')
-    print("✓ Модель сохранена: churn_model.pkl")
+    print("Модель сохранена: churn_model.pkl")
 
     metrics = pd.DataFrame({
         'metric': ['accuracy', 'roc_auc'],
@@ -161,7 +157,7 @@ def main():
     })
     metrics.to_csv('model_metrics.csv', index=False)
 
-    print("ИТОГИ ПРОЕКТА:")
+    print("Итоги проекта:")
     print(f"• Точность модели: {accuracy:.2%}")
     print(f"• ROC-AUC: {roc_auc:.3f}")
     print(f"• Всего признаков: {X.shape[1]}")
